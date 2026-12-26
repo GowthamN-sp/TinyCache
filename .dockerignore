@@ -1,0 +1,4 @@
+*
+!tinycache/
+!tinycache/**
+**/__pycache__/

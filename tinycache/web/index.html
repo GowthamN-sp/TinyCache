@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TinyCache · Live monitor</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <strong><span class="mark">▰</span> TinyCache</strong>
+      <span id="status">Connecting</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1>Cache monitor</h1>
+        <p>Live data from this instance · refreshes every second</p>
+      </div>
+      <button id="demo">▶ Run presence demo</button>
+    </section>
+    <p role="status" id="notice"></p>
+    <div class="metrics">
+      <article>Live keys<b id="count">—</b><small id="capacity">Key capacity</small></article>
+      <article>GET hit rate<b id="rate">—</b><small id="reads">No reads yet</small></article>
+      <article>TCP clients<b id="clients">—</b><small>Excludes this browser</small></article>
+      <article>Commands / sec<b id="speed">—</b><small id="total">Successful commands</small></article>
+    </div>
+    <div class="grid">
+      <div>
+        <article class="chart-panel">
+          <h2>Throughput <small>Last 60 seconds</small></h2>
+          <svg viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="Commands per second">
+            <path id="area"></path>
+            <polyline id="line"></polyline>
+          </svg>
+        </article>
+        <article class="keys-panel">
+          <h2>Key explorer <small>100 most recent · previews</small></h2>
+          <div class="table-scroll" role="region" aria-label="Live keys" tabindex="0">
+            <table>
+              <thead><tr><th>Key</th><th>Value</th><th>TTL</th></tr></thead>
+              <tbody id="keys"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+      <div>
+        <article class="console-panel">
+          <h2>Command console</h2>
+          <form id="console">
+            <input aria-label="Command" id="command" autocomplete="off" value="SETEX greeting 30 hello" required>
+            <button>Run</button>
+          </form>
+          <pre id="result" aria-live="polite">Try SETEX, then GET greeting.</pre>
+          <div id="samples">
+            <button>GET greeting</button>
+            <button>TTL greeting</button>
+            <button>INCR visits</button>
+          </div>
+        </article>
+        <article class="activity-panel">
+          <h2>Activity <small>Server time</small></h2>
+          <div id="events" role="region" aria-label="Recent activity" tabindex="0"></div>
+        </article>
+      </div>
+    </div>
+    <footer>Local learning instance · Values are visible here. Use sample data only.</footer>
+  </main>
+</body>
+</html>

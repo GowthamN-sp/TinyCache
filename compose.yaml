@@ -1,0 +1,16 @@
+services:
+  tinycache:
+    build: .
+    ports:
+      - "127.0.0.1:6380:6380"
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - cache_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "from tinycache import TinyCache; c = TinyCache(); assert c.execute('PING') == 'PONG'; c.close()"]
+      interval: 15s
+      timeout: 6s
+      retries: 3
+volumes:
+  cache_data:
